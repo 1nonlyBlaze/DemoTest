@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Record</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <h1>Student <span class="record">Record</span></h1>
+    <p class="subtitle">Add, view and manage student information</p>
+
+    <!-- Form card -->
+    <div class="card">
+      <h2 class="card-title">Student Form</h2>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="id">ID <span class="req">*</span></label>
+          <input type="text" id="id" readonly>
+        </div>
+
+        <div class="field">
+          <label for="name">Name <span class="req">*</span></label>
+          <input type="text" id="name" placeholder="Enter name">
+        </div>
+
+        <div class="field">
+          <label for="age">Age <span class="req">*</span></label>
+          <input type="number" id="age" readonly>
+        </div>
+
+        <div class="field">
+          <label for="gender">Gender <span class="req">*</span></label>
+          <select id="gender">
+            <option value="" disabled hidden selected>-- Select Gender --</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Others">Prefer not to say</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number<span class="req" on-input>*</span></label>
+          <input type="tel" id="phone" placeholder="Enter phone">
+        </div>
+
+        <div class="field">
+          <label for="dob">Date of Birth <span class="req">*</span></label>
+          <input type="date" id="dob">
+        </div>
+
+        <div class="field">
+          <label for="gmail">Gmail <span class="req">*</span></label>
+          <input type="email" id="gmail" placeholder="example@gmail.com">
+        </div>
+
+        <div class="field full">
+          <label for="address">Address <span class="req">*</span></label>
+          <input type="text" id="address" placeholder="Enter address">
+        </div>
+      </div>
+
+      <!-- Action -->
+      <div class="actions">
+        <button id="btnAdd" onclick="saveStudent()">Add</button>
+        <button id="btnCancel" class="btn-ghost">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Table card -->
+    <div class="card table-card">
+
+      <!-- Duck mascot + chat bubble -->
+      <div class="mascot">
+        <div class="bubble">
+          <span class="dots">
+            <i class="d1"></i><i class="d2"></i><i class="d3"></i>
+          </span>
+          <span class="msg">Welcome! 👋</span>
+        </div>
+        <img src="./duck.png" alt="Duck mascot" class="duck">
+      </div>
+
+      <h2 class="card-title">Student List</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Gender</th>
+              <th>Phone</th>
+              <th>Address</th>
+              <th>Dob</th>
+              <th>Gmail</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <!-- Delete confirmation popup (hidden until Delete is clicked) -->
+  <div class="modal-overlay" id="deleteModal"> ✅ opening tag
+    <div class="modal">
+      <img src="./duck.png" alt="" class="modal-duck">
+      <h3>Delete this student?</h3>
+      <p>Are you sure you want to delete <strong id="deleteName"></strong>?<br>This can't be undone.</p>
+      <div class="modal-actions">
+        <button id="btnKeep" class="btn-ghost">No, keep it</button>
+        <button id="btnConfirmDelete" class="btn-danger">Yes, delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>

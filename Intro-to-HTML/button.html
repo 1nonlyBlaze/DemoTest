@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Button Practice</title>
+   <style>
+.subscribe-button {
+    background-color: red;
+    color:white;
+    border: none;
+    border-radius: 5px;
+    height: 36px;
+    width:105px;
+    cursor: pointer;
+    font-weight: bold; 
+    transition: Opacity 0.5s;
+    margin-left: 20px;
+    margin-right: 15px;
+  }
+.subscribe-button:hover{
+  Opacity: 0.4;
+}
+.subscribe-button:active{
+  Opacity: 0.2;
+}
+.join-button{
+  border-color:  rgb(72, 154, 226);
+  border-style: solid;
+  border-width: 1px;
+  margin-left: 10px;
+  color: rgb(72, 154, 226); 
+  border-radius: 5px;
+  background-color: white;
+  font-weight:bold;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.join-button:hover {
+  background-color: rgb(72, 154, 226);
+  color: white;
+}
+
+.join-button:active {
+  Opacity: 0.5;
+}
+
+.tweet-button {
+  background-color: rgb(2, 137, 255);
+  border-style:none;
+  color: white;
+  height: 36px;
+  width: 75px;
+  margin-left: 5px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: box-shadow 0.15s;  
+}
+
+.tweet-button:hover{
+box-shadow: 5px 5px 10px rgba(0,0,0,0.15);
+}
+</style>
+</head>
+<body>
+<button class="subscribe-button">Subscribe</button>
+<button class="join-button">Join my Channel</button>
+<button class="Tweet-button">Tweet</button>
+</body>
+</html>

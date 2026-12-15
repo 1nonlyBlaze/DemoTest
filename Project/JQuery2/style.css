@@ -1,0 +1,118 @@
+/* /* =====================================================
+  Only small overrides. Bootstrap does almost everything.
+  Brand colors: deep teal -> indigo (white text on both passes contrast)
+   ===================================================== */
+
+:root {
+  --brand: #0E7490;        /* teal   (white text 5.4:1) */
+  --brand-dark: #0B5C72;
+  --brand-2: #4338CA;      /* indigo (white text 7.9:1) */
+  --bs-body-font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+/* teal -> indigo gradient for the navbar and modal header */
+.brand-gradient {
+  background: linear-gradient(120deg, var(--brand), var(--brand-2));
+}
+
+/* main button, built on Bootstrap's button variables */
+.btn-brand {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--brand-dark);
+  --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--brand-dark);
+  --bs-btn-disabled-bg: var(--brand);
+  --bs-btn-disabled-border-color: var(--brand);
+  font-weight: 600;
+}
+
+/* outlined version for the Edit button */
+.btn-outline-brand {
+  --bs-btn-color: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--brand);
+  --bs-btn-hover-border-color: var(--brand);
+  --bs-btn-active-bg: var(--brand-dark);
+}
+[data-bs-theme="dark"] .btn-outline-brand { --bs-btn-color: #5CC6E0; --bs-btn-border-color: #5CC6E0; }
+
+/* toast in brand color */
+.text-bg-brand { color: #fff !important; background-color: var(--brand) !important; }
+
+.text-brand { color: var(--brand); }
+.bg-brand-subtle { background: rgba(14, 116, 144, 0.12); }
+[data-bs-theme="dark"] .text-brand { color: #5CC6E0; }
+
+/* round icon boxes */
+.stat-icon,
+.delete-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  font-size: 1.4rem;
+}
+
+.delete-icon { width: 64px; height: 64px; border-radius: 50%; font-size: 1.8rem; }
+
+/* inputs: brand-colored focus ring */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 0.25rem rgba(14, 116, 144, 0.2);
+}
+
+.form-label { font-weight: 600; font-size: 0.9rem; }
+
+/* round the modal header's top corners
+   (we can't use overflow-hidden on the modal: it would cut off the phone dropdown) */
+.modal-header.brand-gradient {
+  border-top-left-radius: var(--bs-border-radius-xl);
+  border-top-right-radius: var(--bs-border-radius-xl);
+}
+
+/* phone box (intl-tel-input) */
+.iti { width: 100%; display: block; }
+.iti__dropdown-content { z-index: 2000; }   /* above the modal */
+
+/* table */
+.bootstrap-table .fixed-table-container { border-radius: 12px; overflow: hidden; }
+.bootstrap-table .table thead th {
+  background: var(--bs-tertiary-bg);   /* light grey in light mode, dark grey in dark mode */
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.bootstrap-table .table td { white-space: nowrap; vertical-align: middle; }
+
+/* initial-letter avatar in the name column */
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  margin-right: 8px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+}
+
+/* new or edited row flashes */
+.row-flash td { animation: flash 1.5s ease-out; }
+@keyframes flash { from { background: rgba(14, 116, 144, 0.25); } to { background: transparent; } }
+
+/* modal shakes when the form has errors */
+.shake { animation: shake 0.4s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+} 

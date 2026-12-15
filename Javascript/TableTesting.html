@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <label for="name" style="display: inline-block;">Your Name:</label>
+  <input type="text" id="name">
+
+  <button onclick="isBoxEmpty()" class="add">Add</button>
+  <button onclick="clearName()">Clear</button>
+  <p id="messages"></p>
+  <ul id="list">
+  </ul>
+  <p id="msg"></p>
+
+  <button onclick="showMsg()">Click</button>
+  <script>
+    let names = [];
+    function isBoxEmpty() {
+      if (document.getElementById("name").value === "") {
+        document.getElementById("messages").innerHTML = ("Please enter your name!")
+      }
+      else {
+        let inputName = document.getElementById("name").value;
+        document.getElementById("messages").innerHTML = (`${inputName}  had been added to the table!`);
+        names.push(inputName);
+
+        let items = "";
+        for (let i = 0; i < names.length; i++) {
+          items += `<li>${names[i]}</li>`;
+        }
+
+        document.getElementById("list").innerHTML = items;
+
+        document.getElementById("name").value = "";
+      }
+    }
+    function clearName() {
+
+      if (document.getElementById("name").value === "") {
+        document.getElementById("messages").innerHTML = "There's no text here to clear!";
+      }
+      else {
+        document.getElementById("name").value = "";
+        document.getElementById("messages").innerHTML = "Cleared!"
+      }
+    }
+    // Sample
+    function showMsg() {
+      document.getElementById("msg").innerHTML = "Hello";
+    }
+  </script>
+</body>
+
+</html>

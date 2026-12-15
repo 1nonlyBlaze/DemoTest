@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <h1 id="main-title">Hello JQuery</h1>
+  <p id="main-paragraph">A simple document for learning JQuery Syntax</p>
+
+  <!-- traverse up -->
+  <div class="wrapper-up">
+    <div class="grandparent">
+      <div class="parent">
+        <p class="child">Child elements used to traverse up to ancestors</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- traverse-down -->
+  <div class="wrapper-down">
+    <div class="parent-desc">
+      <p class="child1">Child1</p>
+      <div>
+        <label for="" class="child2">Child2</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sibling -->
+  <div class="title">section-title</div>
+
+  <!-- <div class="boi">
+    <p class="item">item 1</p>
+    <p class="item-middle">item 2</p>
+    <p class="item">item 3</p>
+    <p class="item">item 4</p>
+    <p class="item">item 5</p>
+    <p class="item">item 6</p>
+  </div> -->
+  <div class="filter-box">
+    <p class="item">Filter 1</p>
+    <p class="item">Filter 2</p>
+    <p class="item">Filter 3</p>
+    <p class="item">Filter 4</p>
+    <p class="item">Filter 5</p>
+    <p class="item">Filter 6</p>
+  </div>
+
+
+  <script src="jquery-4.1.0.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      // document.getElementById('main-title').style.color = 'blue';
+      $('#main-title').css('color', 'blue');
+      $('#main-paragraph').css('color', 'red');
+    });
+    // traverse up
+    // $(".child").parent().css('background-color', 'orange')
+    // $(".child").parents().css('background-color', 'orange')
+    // $(".child").parentsUntil(".grandparent").css('background-color', 'orange')
+
+
+    //traverse down
+    // $(".parent-desc").children().css("background-color", "lightgreen");
+    // $(".parent-desc").find("p").css("color", "red")
+
+    //Sibling
+    // $(".item").siblings().css("background-color", "lightblue");
+    // $(".item-middle").nextAll().css("background-color", "lightblue");
+    // $(".item-middle").nextUntil(".item").css("background-color", "lightblue");
+    // $(".item").prev().css("background-color", "red")
+
+    //Filtering
+    // $(".item").first().css("background-color", "red");
+    // $(".item").last().css("background-color", "red");
+    $(".item").eq(5).css("background-color", "red");
+
+
+  </script>
+</body>
+
+</html>
+<style>
+  .grandparent,
+  .parent,
+  .child,
+  .wrapper-down,
+  .parent-desc,
+  .child1,
+  .child2,
+  .item-wrapper,
+  .item,
+  .item-middle {
+    border: 1px solid #CCC;
+    /* margin-top: 30px; */
+    padding: 10px;
+  }
+</style>

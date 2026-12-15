@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script src="jquery-4.1.0.min.js"></script>
+  <h1 class="">Jquery DOM Manipulation</h1>
+
+  <div class="para-wrap">
+    <div class="para1">This is paragraph 1</div>
+    <div class="para2">This is paragraph 2</div>
+  </div>
+
+  <button id="btnAppend">Append</button>
+  <button id="btnPrepend">Prepend</button>
+  <button id="btnBefore">Before</button>
+  <button id="btnAfter">After</button>
+  <button id="btnRemove">Remove</button>
+  <button id="btnReplace">Replace</button>
+  <button id="btnReplaceAll">Replace All</button>
+  <button id="btnWrap">Wrap</button>
+
+  <script>
+    // $(document).ready(function () {
+
+    //Append
+    $("#btnAppend").click(function () {
+      $(".para-wrap").append("<p style='color : green'>paragraph appended</p>");
+    });
+    //prepend
+    $('#btnPrepend').click(function () {
+      $(".para-wrap").prepend("<p style = 'color : red'>paragraph prepended</p>")
+    });
+    $("#btnBefore").click(function () {
+      $(".para-wrap").before("<p style= 'color: red'>paragraph added before</p>")
+    });
+    $("#btnAfter").click(function () {
+      $(".para-wrap").after("<p style='color: red;'>paragraph added after</p>")
+    });
+    $("#btnRemove").click(function () {
+      $(".para2").remove()
+    });
+    $("#btnReplace").click(function () {
+      $(".para2").replaceWith("<p>This is the replaced element</p>");
+    });
+    $("#btnReplaceAll").click(function () {
+      $("<p style='color: green'>This is the new replaced element</p>").replaceAll(".para2")
+    });
+    $("#btnWrap").click(function () {
+      $(".para1").wrap("<div class='box' style='border: 1px solid #ccc'></div>")
+    })
+
+
+  </script>
+  <style>
+    .para-wrap {
+      border: 1px solid #CCC;
+      margin: 10px 0 10px;
+      padding: 20px;
+    }
+
+    button {
+      margin: 10px 10px 0;
+    }
+  </style>
+</body>
+
+</html>

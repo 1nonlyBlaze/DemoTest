@@ -1,0 +1,126 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family:Arial, Helvetica, sans-serif;
+  
+}
+body{
+  background: #f9f9f9;
+}
+.nav-row{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid #e5e5e5;
+  height: 56px;
+  background-color: #fff;
+}
+.logo-name{
+  color: #cc0000;
+  font-size: 20px;
+}
+.search{
+  display: flex;
+  gap: 0px;
+}
+.search-video{
+  padding: 0 16px;
+  width: 420px;
+  height: 36px;
+  border: 1px solid rgb(126, 124, 124);
+  border-radius: 18px 0 0 18px;
+  font-size: 14px;
+}
+.btn-search{
+  border-radius: 0 18px 18px 0;
+  border: 1px solid #ccc;
+  width: 90px;  
+  border-left: none;
+  cursor: pointer;
+}
+.btn-search:hover{
+  opacity: 0.7;
+}
+.sign-in{
+  color: #065fd4;
+  border: 1px solid #065fd4;
+  background-color: transparent;
+  border-radius: 20px;
+  width: 80px;
+  height: 36px;
+  font-weight: bold;
+  cursor: pointer; 
+  transition: background-color 0.15s, color 0.15s, border 0.15s;
+}
+.sign-in:hover{
+  background-color: #065fd4;
+  color: white;
+  border: 1px solid white;
+}
+.card-1{
+  margin: 10px 15px 0;
+  box-shadow: 4px 4px 6px rgba(0,0,0,0.3);
+  width: 400px;
+  border-radius: 18px;
+  transition: box-shadow 0.15s;
+  background-color: #fff;
+}
+.card-1:hover{
+  box-shadow: 8px 8px 10px rgba(0,0,0,0.3);
+}
+.card-pic1{
+  width: 400px;
+  border-radius: 18px 18px 0 0;
+}
+.info{
+  width: 400px;
+  margin: 10px 0 0;
+  padding: 10px;
+}
+.video-title{
+  margin: 5px 0 0;
+  font-size: 20px
+}
+.subtitle, .video-stats{
+  font-size: 16px;
+  color: grey;
+}
+.subtitle{
+  margin-top: 10px;
+}
+.buttons{
+  display: flex;
+  gap: 12px;
+  margin: 10px 0 0;
+}
+.subscribe{
+  color: white;
+  background-color: #cc0000;
+  border: 1px solid #cc0000;
+  padding: 10px;
+  border-radius: 18px;
+  width: 105px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  font-weight: bold;
+}
+.subscribe:hover{
+  opacity: 0.8;
+}
+.join{
+  color: #065fd4;
+  border: 1px solid #065fd4;
+  background-color: transparent;
+  width: 105px;
+  border-radius: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: border 0.15s, color 0.15s, background-color 0.15s;
+}
+.join:hover{
+  background-color: #065fd4;
+  color: white;
+  border: 1px solid white;
+}

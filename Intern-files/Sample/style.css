@@ -1,0 +1,438 @@
+/* ===== Colors: 60 / 30 / 10 (from the duck) ===== */
+:root {
+  --canvas:  #E2CABE;   /* 60% - duck background beige */
+  --surface: #EEDCD2;   /* 30% - lighter beige for cards */
+  --accent:  #F28C1C;   /* 10% - beak orange */
+
+  --ink:     #1B2631;   /* text - outline navy */
+  --muted:   #5C5350;   /* secondary text */
+  --border:  #CDB2A5;
+  --green:   #1F7A4D;   /* jacket */
+  --red:     #D9302C;   /* tie */
+}
+
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  min-height: 100vh;
+  padding: 40px 20px;
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+.container {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* ===== Header ===== */
+h1 {
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+h1 span {
+  background: var(--accent);   /* orange "marker" highlight */
+  padding: 0 10px;
+  border-radius: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin: 10px 0 30px;
+  font-size: 0.95rem;
+}
+
+/* ===== Card ===== */
+.card {
+  padding: 28px;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);   /* solid sticker-style shadow */
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* ===== Form ===== */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field.full {
+  grid-column: 1 / -1;   /* take the whole row */
+}
+
+label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--canvas);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+  color: #8A7D77;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(242, 140, 28, 0.3);
+}
+
+input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== Buttons ===== */
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+button {
+  padding: 12px 26px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.btn-ghost {
+  background: transparent;
+}
+
+/* ===== Table ===== */
+.table-wrap {
+  overflow-x: auto;   /* scroll sideways on small screens */
+}
+
+table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 14px 12px;
+  text-align: left;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+thead th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid var(--ink);
+}
+
+tbody tr {
+  transition: background 0.2s;
+}
+
+tbody tr:hover {
+  background: var(--canvas);
+}
+
+/* Edit / Delete buttons in the table */
+tbody button {
+  padding: 6px 14px;
+  margin-right: 6px;
+  font-size: 0.78rem;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.edit-btn {
+  background: var(--green);
+  color: var(--canvas);
+}
+
+.delete-btn {
+  background: var(--red);
+  color: var(--canvas);
+}
+
+/* ===== Validation messages ===== */
+.error {
+  min-height: 16px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--red);
+}
+
+input.invalid,
+select.invalid {
+  border-color: var(--red);
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px;
+}
+
+/* ===== Duck mascot (bottom-right corner of the screen) ===== */
+.mascot {
+  position: fixed;      /* stick to the screen, not the card */
+  right: 24px;
+  bottom: 24px;
+  z-index: 100;         /* stay on top of everything */
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.duck {
+  width: 85px;
+  height: auto;
+  display: block;
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+.duck:hover {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+/* ===== Chat bubble ===== */
+.bubble {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: scale(0);
+  transform-origin: right center;
+  animation: popIn 0.4s 0.5s ease-out forwards;
+}
+
+/* the little tail pointing at the duck */
+.bubble::after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  background: var(--surface);
+  border-top: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+/* typing dots */
+.dots {
+  display: inline-flex;
+  gap: 4px;
+  width: 30px;
+  overflow: hidden;
+  animation: dotsOut 0.2s 2.2s forwards;
+}
+
+.dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: typing 0.9s infinite;
+}
+
+.dots .d2 { animation-delay: 0.15s; }
+.dots .d3 { animation-delay: 0.3s; }
+
+/* the message slides open after the dots */
+.msg {
+  display: inline-block;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: msgIn 0.5s 2.3s ease-out forwards;
+}
+
+/* ===== Delete confirmation popup ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;                              /* cover the whole screen */
+  z-index: 200;                          /* above the corner duck */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(27, 38, 49, 0.55);    /* see-through navy */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s, visibility 0.25s;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  width: 100%;
+  max-width: 380px;
+  padding: 0 28px 28px;
+  text-align: center;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: scale(0.7);
+  transition: transform 0.25s;
+}
+
+.modal-overlay.show .modal {
+  animation: popIn 0.35s ease-out forwards;
+}
+
+/* the duck peeks out over the top edge */
+.modal-duck {
+  width: 80px;
+  margin-top: -60px;
+  margin-bottom: 8px;
+}
+
+.modal-overlay.show .modal-duck {
+  animation: nervous 0.5s 0.35s ease-in-out 2;
+}
+
+.modal h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.modal p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.modal strong {
+  color: var(--ink);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.modal-actions button {
+  flex: 1;
+}
+
+.btn-danger {
+  background: var(--red);
+  color: var(--canvas);
+}
+
+/* ===== Keyframes ===== */
+@keyframes nervous {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25%      { transform: translateX(-4px) rotate(-6deg); }
+  75%      { transform: translateX(4px) rotate(6deg); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-8deg); }
+  75%      { transform: rotate(8deg); }
+}
+
+@keyframes popIn {
+  0%   { transform: scale(0); }
+  80%  { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes typing {
+  0%, 100% { transform: translateY(0);    opacity: 0.4; }
+  50%      { transform: translateY(-4px); opacity: 1; }
+}
+
+@keyframes dotsOut {
+  to { width: 0; opacity: 0; }
+}
+
+@keyframes msgIn {
+  to { max-width: 200px; opacity: 1; }
+}
+
+/* ===== Phone screens ===== */
+@media (max-width: 700px) {
+  .card { padding: 20px; }
+  h1 { font-size: 1.8rem; }
+  .actions button { flex: 1; }
+
+  .mascot { right: 12px; bottom: 12px; }
+  .duck { width: 65px; }
+}

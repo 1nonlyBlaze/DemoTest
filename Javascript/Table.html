@@ -1,0 +1,33 @@
+<table border="1">
+  <thead>
+    <tr>
+      <th>No</th>
+      <th>Name</th>
+      <th>Phone</th>
+    </tr>
+  </thead>
+  <tbody id="tableBody"></tbody>
+</table>
+
+<script>
+  let students = [
+    { name: "Rio", phone: "012111" },
+    { name: "Peach", phone: "019232" }
+  ];
+
+  function showTable() {
+    let rows = "";
+
+    for (let i = 0; i < students.length; i++) {
+      rows += `<tr>
+        <td>${i + 1}</td>
+        <td>${students[i].name}</td>
+        <td>${students[i].phone}</td>
+      </tr>`;
+    }
+
+    document.getElementById("tableBody").innerHTML = rows;
+  }
+
+  showTable();
+</script>

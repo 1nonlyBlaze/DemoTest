@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <label for="name" class="lbl">Name</label>
+  <input type="text" id="name" placeholder="Enter your name">
+  <button onclick="showInfo()" style="cursor: pointer; display: block;">Show Info</button>
+  <button onclick="showName()">Show Name</button>
+  <button onclick="clearForm()">Clear Name</button>
+  <button onclick="fill()">Fill</button>
+  <button onclick="clearIt()">clear</button>
+  <button class="Student" onclick="addStudent()">Add</button>
+  <script>
+    let name = "Rio";
+    let school = "Western";
+    let isStudent = true;
+    let age = 19;
+    let phone = "01234567";
+
+    console.log(typeof name);
+    console.log(typeof isStudent);
+    console.log(typeof age);
+
+    function showInfo() {
+      console.log(`Your name is ${name}, your phone number is ${phone}`)
+    }
+    showInfo();
+    showInfo();
+
+    function showName() {
+      let name = document.getElementById("name").value;
+      console.log(`My name is ${name}`);
+    }
+    function clearIt() {
+      document.getElementById("name").value = "";
+    }
+    function clearForm() {
+      document.getElementById("name").value = "";
+    }
+    function fill() {
+      document.getElementById("name").value = "Blaze";
+    }
+    function addStudent() {
+      let studentName = document.getElementById("name").value
+
+      if (studentName === "") {
+        console.log("Please enter your name first!!! ")
+      }
+      else {
+        console.log(`${studentName} is added!`)
+      }
+    }
+
+  </script>
+</body>
+
+</html>

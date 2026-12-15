@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Record</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- bootstrap-table -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-table@1.23.5/dist/bootstrap-table.min.css">
+  <!-- intl-tel-input (phone with country flags) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.13/dist/css/intlTelInput.css">
+  <!-- additional styles -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="bg-body-tertiary">
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar brand-gradient shadow-sm" data-bs-theme="dark">
+    <div class="container">
+      <span class="navbar-brand fw-bold d-flex align-items-center gap-2">
+        <i class="bi bi-mortarboard-fill fs-4"></i> Student Record
+      </span>
+      <button id="btnTheme" class="btn btn-sm btn-outline-light rounded-pill px-3" title="Switch light / dark">
+        <i class="bi bi-moon-stars-fill"></i>
+      </button>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+
+    <!-- ================= STAT CARDS ================= -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="stat-icon bg-brand-subtle text-brand"><i class="bi bi-people-fill"></i></div>
+            <div>
+              <div class="text-body-secondary small">Total students</div>
+              <div class="fs-3 fw-bold" id="statTotal">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="stat-icon bg-info-subtle text-info-emphasis"><i class="bi bi-gender-male"></i></div>
+            <div>
+              <div class="text-body-secondary small">Male</div>
+              <div class="fs-3 fw-bold" id="statMale">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="stat-icon bg-danger-subtle text-danger-emphasis"><i class="bi bi-gender-female"></i></div>
+            <div>
+              <div class="text-body-secondary small">Female</div>
+              <div class="fs-3 fw-bold" id="statFemale">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= TABLE CARD ================= -->
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4">
+        <h1 class="h4 fw-bold mb-1">Student List</h1>
+        <p class="text-body-secondary small mb-3">Add, edit and remove student information</p>
+
+        <!-- toolbar: bootstrap-table moves this next to the search box -->
+        <div id="toolbar" class="d-flex gap-2">
+          <button id="btnAdd" class="btn btn-brand">
+            <i class="bi bi-plus-lg me-1"></i> Add New
+          </button>
+          <button id="btnRemove" class="btn btn-outline-danger" disabled>
+            <i class="bi bi-trash3 me-1"></i> Remove <span id="selCount"
+              class="badge text-bg-danger ms-1 d-none">0</span>
+          </button>
+        </div>
+
+        <table id="studentTable"></table>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= ADD / EDIT MODAL ================= -->
+  <div class="modal fade" id="studentModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow">
+
+        <div class="modal-header brand-gradient text-white border-0" data-bs-theme="dark">
+          <h5 class="modal-title fw-bold" id="modalTitle">
+            <i class="bi bi-person-plus-fill me-2"></i>Add New
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <form id="studentForm" novalidate autocomplete="off">
+            <div class="row g-3">
+
+              <!-- Full name -->
+              <div class="col-md-6">
+                <label for="name" class="form-label">Full name <span class="text-danger">*</span></label>
+                <div class="input-group has-validation">
+                  <span class="input-group-text"><i class="bi bi-person"></i></span>
+                  <input type="text" id="name" class="form-control" placeholder="e.g. Sok Dara">
+                  <div class="invalid-feedback" id="err-name"></div>
+                </div>
+              </div>
+
+              <!-- Sex -->
+              <div class="col-md-6">
+                <label for="sex" class="form-label">Sex <span class="text-danger">*</span></label>
+                <div class="input-group has-validation">
+                  <span class="input-group-text"><i class="bi bi-gender-ambiguous"></i></span>
+                  <select id="sex" class="form-select">
+                    <option value="" selected disabled hidden>N/A</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                  </select>
+                  <div class="invalid-feedback" id="err-sex"></div>
+                </div>
+              </div>
+
+              <!-- Date of birth -->
+              <div class="col-md-6">
+                <label for="dob" class="form-label">Date of Birth <span class="text-danger">*</span></label>
+                <div class="input-group has-validation">
+                  <span class="input-group-text"><i class="bi bi-calendar-event"></i></span>
+                  <input type="date" id="dob" class="form-control">
+                  <div class="invalid-feedback" id="err-dob"></div>
+                </div>
+                <div class="form-text" id="ageHint">Age is calculated automatically</div>
+              </div>
+
+              <!-- Email -->
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                <div class="input-group has-validation">
+                  <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                  <input type="email" id="email" class="form-control" placeholder="name@example.com">
+                  <div class="invalid-feedback" id="err-email"></div>
+                </div>
+              </div>
+
+              <!-- Phone (intl-tel-input adds the flag dropdown) -->
+              <div class="col-md-6">
+                <label for="phone" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                <input type="tel" id="phone" class="form-control">
+                <div class="invalid-feedback" id="err-phone"></div>
+              </div>
+
+            </div>
+          </form>
+        </div>
+
+        <div class="modal-footer border-0 pt-0 px-4 pb-4">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+            <i class="bi bi-x-lg me-1"></i> Close
+          </button>
+          <button type="button" id="btnSave" class="btn btn-brand">
+            <i class="bi bi-check-lg me-1"></i> <span id="btnSaveText">Create</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DELETE CONFIRM MODAL ================= -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow text-center p-4">
+        <div class="delete-icon bg-danger-subtle text-danger mx-auto mb-3">
+          <i class="bi bi-trash3-fill"></i>
+        </div>
+        <h5 class="fw-bold">Delete?</h5>
+        <p class="text-body-secondary small mb-4" id="deleteText"></p>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-light flex-fill" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" id="btnConfirmDelete" class="btn btn-danger flex-fill">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST (small pop-up message) ================= -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toast" class="toast align-items-center border-0" role="status" aria-live="polite">
+      <div class="d-flex">
+        <div class="toast-body fw-semibold" id="toastText"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+          aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SCRIPTS (order matters) ================= -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap-table@1.23.5/dist/bootstrap-table.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.13/dist/js/intlTelInputWithUtils.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+
+</html>

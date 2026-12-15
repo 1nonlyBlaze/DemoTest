@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <input type="text" id="id" placeholder="Enter ID">
+  <input type="text" id="name" placeholder="Enter Name">
+  <select>
+    <option>Gender</option>
+    <option>Male</option>
+    <option>Female</option>
+    <option>Others</option>
+  </select>
+  <input type="text" id="phone" placeholder="Enter phone number">
+  <p id="messages"></p>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Name</th>
+        <th>Gender</th>
+        <th>Phone Number</th>
+      </tr>
+    </thead>
+  </table>
+
+  <!-- button -->
+  <button onclick="addStudent()" id="add"></button>
+
+  <script>
+    let students = [];
+
+    function addStudent() {
+      if (document.getElementById("id").value === "") {
+        document.getElementById("messages").innerHTML = ""
+      }
+      else {
+        let id = document.getElementById("id").value;
+        let name = document.getElementById("name").value;
+        let gender = document.getElementById("gender").value;
+        let phone = document.getElementById("phone").value;
+      }
+    }
+  </script>
+</body>
+
+</html>

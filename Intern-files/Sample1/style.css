@@ -1,0 +1,272 @@
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  min-height: 100vh;
+  padding: 40px 20px;
+  color: #e2e8f0;
+  background: #0b0f1a;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(124, 58, 237, 0.35), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.30), transparent 40%);
+  background-attachment: fixed;
+}
+
+.container {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* ===== Header ===== */
+h1 {
+  text-align: center;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+h1 span {
+  background: linear-gradient(90deg, #a855f7, #06b6d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  text-align: center;
+  color: #94a3b8;
+  margin: 6px 0 30px;
+  font-size: 0.95rem;
+}
+
+/* ===== Glass card ===== */
+.card {
+  padding: 30px;
+  margin-bottom: 25px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.5s ease;
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* ===== Form grid ===== */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field.full {
+  grid-column: 1 / -1;   
+}
+
+label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  outline: none;
+  color-scheme: dark;   
+  transition: 0.25s;
+}
+
+input::placeholder {
+  color: #64748b;
+}
+
+select option {
+  background: #0f172a;
+}
+
+input:focus,
+select:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25), 0 0 15px rgba(168, 85, 247, 0.4);
+}
+
+input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== Buttons ===== */
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+button {
+  padding: 12px 26px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  box-shadow: 0 5px 15px rgba(124, 58, 237, 0.4);
+  transition: 0.25s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(6, 182, 212, 0.5);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: none;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: none;
+}
+
+/* ===== Table ===== */
+.table-wrap {
+  overflow-x: auto;   /* scroll sideways on small screens */
+}
+
+table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: separate;
+  border-spacing: 0 8px;   /* gap between rows */
+}
+
+th,
+td {
+  padding: 14px 12px;
+  text-align: center;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+thead th {
+  color: #94a3b8;
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* each row looks like a floating card */
+tbody tr {
+  background: rgba(255, 255, 255, 0.04);
+  transition: 0.25s;
+  animation: fadeIn 0.4s ease;
+}
+
+tbody tr:hover {
+  background: rgba(168, 85, 247, 0.12);
+  transform: scale(1.01);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+tbody td:first-child {
+  border-radius: 12px 0 0 12px;
+  color: #64748b;
+}
+
+tbody td:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+tbody td:nth-child(2) {     /* ID column */
+  color: #06b6d4;
+  font-weight: 600;
+}
+
+tbody td:nth-child(3) {     /* Name column */
+  color: white;
+  font-weight: 500;
+}
+
+/* Small buttons inside the table (Edit / Delete), if your JS adds them */
+tbody button {
+  padding: 6px 14px;
+  margin: 0 3px;
+  font-size: 0.78rem;
+  box-shadow: none;
+}
+
+.btn-warning,
+.edit-btn {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.btn-warning:hover,
+.edit-btn:hover {
+  background: #f59e0b;
+  color: #0b0f1a;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.6);
+}
+
+.btn-danger,
+.delete-btn {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.btn-danger:hover,
+.delete-btn:hover {
+  background: #ef4444;
+  color: white;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+}
+
+/* ===== Animation ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Phone screens ===== */
+@media (max-width: 700px) {
+  .card { padding: 20px; }
+  h1 { font-size: 1.9rem; }
+  .actions button { flex: 1; }
+}
